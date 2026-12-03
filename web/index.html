@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studydive · Sumérgete en lo que haces</title>
+<meta name="description" content="Studydive es tu app para estudiar: guarda tus apuntes y PDF, y la IA de tu cuenta de Claude te hace resúmenes, tests, flashcards y ejercicios. Con calendario, juegos de concentración y 52 logros.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studydive · Sumérgete en lo que haces">
+<meta property="og:description" content="Apuntes, IA, calendario y juegos de concentración en una app que es solo tuya.">
+<meta property="og:image" content="img/escritorio-01-inicio.webp">
+<meta name="theme-color" content="#f5f8fd">
+<link rel="icon" href="img/icono-app-512.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8fd;--surf:#fff;--tx:#0f1a30;--tx2:#596580;--line:#e4eaf5;
+  --blue:#2760e0;--blue-s:#eaf1ff;--grad:linear-gradient(135deg,#4f7cf0,#2f5ccc);
+  --green:#1d9a68;--green-s:#e4f6ee;--orange:#ee8a14;--orange-s:#fff1df;--purple:#7a5af0;--purple-s:#eee9ff;
+  --yellow:#ffd96a;--night:#0b1530;
+  --shadow:0 1px 2px rgba(25,45,95,.05),0 10px 28px rgba(25,45,95,.07);
+  --shadow-l:0 2px 6px rgba(25,45,95,.08),0 30px 70px rgba(25,45,95,.18);
+  --hero:linear-gradient(180deg,#dfe9ff 0%,#f5f8fd 100%);
+  --link:#2760e0;
+}
+:root[data-theme="dark"]{
+  --bg:#0c111c;--surf:#151c2c;--tx:#e9eefb;--tx2:#93a0bb;--line:#242e45;
+  --blue:#6b9bff;--blue-s:#1b2a4d;--green:#4cd0a0;--green-s:#12312a;--orange:#ffb458;--orange-s:#3a2a14;--purple:#a58bff;--purple-s:#2a2250;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);--hero:linear-gradient(180deg,#111d3d 0%,#0c111c 100%);--link:#8fb3ff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:999px;z-index:100;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{padding:72px 0;position:relative;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;font-weight:800}
+h1{font-size:clamp(2.5rem,8vw,4.6rem)}
+h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:14px}
+h3{font-size:1.2rem;letter-spacing:-.01em}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:inline-block;margin-bottom:12px}
+.lead{font-size:1.15rem;color:var(--tx2);max-width:60ch}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px inherit;font-family:inherit;text-decoration:none;border:1.5px solid var(--line);background:var(--surf);color:var(--tx);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.pri{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(39,96,224,.35)}
+.btn.yel{background:var(--yellow);color:#2a2000;border-color:transparent}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px}
+.grid{display:grid;gap:18px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--tx)}
+.brand img{width:34px;height:34px;border-radius:10px}
+.nav nav{margin-left:auto;display:none;gap:22px}
+.nav nav a{color:var(--tx2);text-decoration:none;font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--tx)}
+.themebtn{margin-left:auto;width:42px;height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf);color:var(--tx);cursor:pointer;font-size:18px}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px;display:none}
+@media(min-width:900px){.nav nav{display:flex}.themebtn{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{background:var(--hero);padding:48px 0 0;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 20%,#4f7cf0aa,transparent),radial-gradient(1.5px 1.5px at 30% 60%,#4f7cf088,transparent),radial-gradient(2px 2px at 70% 15%,#7a5af0aa,transparent),radial-gradient(1.5px 1.5px at 85% 55%,#4f7cf088,transparent),radial-gradient(2px 2px at 55% 85%,#ee8a1488,transparent),radial-gradient(1.5px 1.5px at 20% 90%,#1d9a6888,transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.hero-in{text-align:center;position:relative}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:18px auto 28px;font-size:1.25rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.orbit{position:relative;height:340px;margin:34px auto 0;max-width:640px}
+.orbit .m{position:absolute;filter:drop-shadow(0 12px 14px rgba(25,45,95,.25));animation:float 5s ease-in-out infinite}
+.orbit .jarvis{width:200px;left:50%;top:50%;margin:-110px 0 0 -100px;animation-duration:6s}
+.o1{width:84px;left:4%;top:8%}.o2{width:76px;right:6%;top:4%;animation-delay:-1s}.o3{width:92px;left:-1%;bottom:6%;animation-delay:-2s}.o4{width:80px;right:0;bottom:10%;animation-delay:-3s}.o5{width:64px;left:30%;top:0;animation-delay:-1.5s}.o6{width:66px;right:28%;bottom:0;animation-delay:-2.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.devices{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:0;margin-top:10px}
+.devices .phone{margin-left:-40px;margin-bottom:-60px;z-index:2;width:150px}
+@media(min-width:700px){.devices .phone{width:200px;margin-left:-70px}}
+
+/* device frames */
+.laptop{background:#1b2236;border-radius:16px 16px 4px 4px;padding:10px 10px 12px;box-shadow:var(--shadow-l);width:100%;max-width:820px;position:relative;transition:transform .5s}
+.laptop::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-12px;height:12px;background:linear-gradient(#cfd6e6,#9aa5bd);border-radius:0 0 18px 18px}
+.laptop img{border-radius:6px;width:100%;aspect-ratio:1280/820;object-fit:cover;object-position:top}
+.phone{background:#10151f;border-radius:32px;padding:7px;box-shadow:var(--shadow-l);width:190px;position:relative;transition:transform .5s;flex:none}
+.phone::before{content:"";position:absolute;top:12px;left:50%;width:48px;height:5px;margin-left:-24px;border-radius:9px;background:#232b3d;z-index:2}
+.phone img{border-radius:26px;width:100%;aspect-ratio:390/844;object-fit:cover}
+.tilt-l{transform:perspective(1200px) rotateY(6deg) rotateX(2deg)}.tilt-r{transform:perspective(1200px) rotateY(-6deg) rotateX(2deg)}
+.tilt-l:hover,.tilt-r:hover{transform:none}
+.cap{font-size:14px;color:var(--tx2);text-align:center;margin-top:26px}
+
+/* steps */
+.steps{grid-template-columns:1fr;margin-top:44px;counter-reset:s}
+.step{text-align:center;position:relative;padding-top:36px}
+.step .m{width:110px;margin:-70px auto 12px;filter:drop-shadow(0 10px 12px rgba(25,45,95,.2));animation:float 5s ease-in-out infinite}
+.step p{color:var(--tx2);margin-top:6px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue-s);color:var(--blue);font-weight:800;font-size:14px;margin-bottom:8px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);margin-top:80px}}
+
+/* create grid */
+.tools{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));margin-top:40px}@media(max-width:560px){.tools{grid-template-columns:1fr 1fr;gap:12px}.tool{padding:16px}}
+.tool{padding:22px;transition:transform .25s}
+.tool:hover{transform:translateY(-4px)}
+.tool .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.tool .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool p{color:var(--tx2);font-size:15px;margin-top:6px}
+.c-o{background:linear-gradient(135deg,#f6a53c,#ee8a14)}.c-p{background:linear-gradient(135deg,#9479f5,#7a5af0)}.c-g{background:linear-gradient(135deg,#2cb583,#1d9a68)}.c-b{background:linear-gradient(135deg,#4f7cf0,#2f5ccc)}
+.tool.o{background:linear-gradient(160deg,var(--orange-s),var(--surf) 60%)}.tool.p{background:linear-gradient(160deg,var(--purple-s),var(--surf) 60%)}.tool.g{background:linear-gradient(160deg,var(--green-s),var(--surf) 60%)}.tool.b{background:linear-gradient(160deg,var(--blue-s),var(--surf) 60%)}
+.showcase{margin-top:56px;display:flex;justify-content:center}
+
+/* split */
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:64px}.split.rev>:first-child{order:2}}
+.list{list-style:none;padding:0;margin-top:20px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green-s) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d9a68' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.exer{background:linear-gradient(180deg,var(--bg),#e9f0ff 100%)}
+:root[data-theme="dark"] .exer{background:linear-gradient(180deg,var(--bg),#131c34)}
+.exer .mascot{width:min(230px,60%);margin:0 auto 24px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.3));animation:float 6s ease-in-out infinite}
+
+/* agents */
+.agents{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:56px}
+.agent{text-align:center;padding-top:0}
+.agent img{width:150px;margin:-48px auto 10px;filter:drop-shadow(0 12px 14px rgba(25,45,95,.25));transition:transform .3s}
+.agent:hover img{transform:scale(1.1) rotate(-3deg)}
+.agent p{color:var(--tx2);font-size:15px;margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:8px}
+
+/* dark sections */
+.dark{color:#e9eefb;--tx2:#aab6d0}
+.dark .lead,.dark p{color:#b9c4dd}
+.dark .eyebrow{color:var(--yellow)}
+.dark a{color:var(--yellow)}
+.forest{background:linear-gradient(160deg,#2f5446,#1f3a30)}
+.nightsky{background:radial-gradient(1200px 500px at 50% 0,#1b2f66,transparent),linear-gradient(180deg,#0b1530,#070d1f)}
+.nightsky .stars{background-image:radial-gradient(2px 2px at 8% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 70%,#fff,transparent),radial-gradient(2px 2px at 40% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 80%,#fff,transparent),radial-gradient(2px 2px at 78% 35%,#ffd96a,transparent),radial-gradient(1.5px 1.5px at 92% 65%,#fff,transparent),radial-gradient(1.5px 1.5px at 50% 50%,#fff,transparent)}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);color:#e9eefb;font-weight:700;font-size:14px;background:rgba(255,255,255,.08);cursor:pointer;font-family:inherit}
+.pill[aria-pressed="true"]{background:var(--yellow);color:#2a2000;border-color:var(--yellow)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:90px 1fr 54px;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.bar i{display:block;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:99px;background:var(--yellow);width:0;transition:width 1s ease}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px}
+.games{grid-template-columns:1fr;margin-top:40px}
+@media(min-width:800px){.games{grid-template-columns:1fr 1fr}}
+.game{position:relative;overflow:hidden;min-height:260px}
+.game .tagy{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow)}
+.game h3{font-size:1.7rem;margin:6px 0 8px;color:#fff}
+.game .m{position:absolute;right:-14px;bottom:-14px;width:130px;opacity:.95;animation:float 5s ease-in-out infinite}
+.game .iso{position:absolute;right:20px;top:20px;width:92px;height:92px;opacity:.9}
+.game ul{list-style:none;padding:0;display:grid;gap:6px;margin-top:12px;font-size:15px;max-width:70%}
+.game ul li::before{content:"✦ ";color:var(--yellow)}
+
+/* achievements */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px;margin-top:40px}
+.badge{text-align:center;padding:16px 8px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden;transition:transform .3s}
+.badge img{width:88px;margin:0 auto 8px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.badge span{font-size:13px;font-weight:700;color:#e9eefb}
+.badge::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,225,130,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+.badge:nth-child(2n)::after{animation-delay:-1.5s}.badge:nth-child(3n)::after{animation-delay:-3s}
+@keyframes shine{0%,60%{left:-80%}100%{left:140%}}
+.badge:hover{transform:translateY(-5px) scale(1.04);border-color:#e0a02a;box-shadow:0 0 28px rgba(224,160,42,.35)}
+.counters{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 0}
+.counter{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 22px}
+.counter b{display:block;font-size:2.4rem;font-weight:800;color:var(--yellow);line-height:1.1}
+.counter small{font-size:13px;color:#b9c4dd}
+
+/* world */
+.world{background:radial-gradient(900px 400px at 50% 0,#17306b,transparent),linear-gradient(180deg,#0b1530,#10204a)}
+.pets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+@media(min-width:600px){.pets{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:960px){.pets{grid-template-columns:repeat(5,1fr)}}
+.pet{text-align:center;padding:18px 8px 14px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;transition:background .3s;color:#e9eefb;font-family:inherit}
+.pet img{width:110px;margin:0 auto 6px;transition:transform .35s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.pet:hover img,.pet:focus-visible img{transform:scale(1.25) rotate(-6deg)}
+.pet:hover{background:rgba(255,255,255,.12)}
+.pet b{display:block;font-weight:800;text-transform:capitalize}
+.pet small{color:#aab6d0;font-size:12px}
+.pet.on img{animation:wob .6s}
+@keyframes wob{25%{transform:rotate(-12deg) scale(1.2)}75%{transform:rotate(12deg) scale(1.2)}}
+.worldshot{margin-top:40px;display:flex;justify-content:center}
+
+/* privacy */
+.priv{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:40px}
+.priv .card h3{display:flex;gap:10px;align-items:center}
+.priv .card p{color:var(--tx2);margin-top:8px;font-size:15px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* get */
+.get{background:linear-gradient(180deg,var(--bg),#e4edff)}
+:root[data-theme="dark"] .get{background:linear-gradient(180deg,var(--bg),#101a34)}
+.gsteps{grid-template-columns:1fr;margin:40px 0;counter-reset:g}
+@media(min-width:760px){.gsteps{grid-template-columns:repeat(4,1fr)}}
+.gs{counter-increment:g;position:relative;padding-top:44px}
+.gs::before{content:counter(g);position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 6px 16px rgba(39,96,224,.4)}
+.gs p{color:var(--tx2);font-size:15px;margin-top:6px}
+.gs code{background:var(--blue-s);padding:2px 8px;border-radius:8px;font-size:.9em;color:var(--blue);font-weight:600}
+.notice{display:flex;gap:14px;align-items:flex-start;background:var(--orange-s);border:1.5px solid var(--orange);border-radius:18px;padding:18px 22px;max-width:760px;margin:0 auto 28px}
+.notice b{color:var(--orange)}
+.ph{background:#fff6c9;color:#6b5200;padding:1px 8px;border-radius:8px;font-weight:700;font-size:.92em;border:1px dashed #d9b400}
+
+/* pricing */
+.prices{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:40px;align-items:stretch}
+.price{display:flex;flex-direction:column;gap:10px}
+.price.hl{border:2px solid var(--blue);transform:translateY(-6px)}
+.price .big{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+.price ul{list-style:none;padding:0;display:grid;gap:8px;color:var(--tx2);font-size:15px;margin-bottom:auto}
+.price ul li::before{content:"✓ ";color:var(--green);font-weight:800}
+.price .btn{margin-top:14px}
+
+/* faq */
+.faq{max-width:800px;margin:40px auto 0;display:grid;gap:12px}
+.faq details{background:var(--surf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;color:var(--blue);transition:transform .25s;flex:none;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 22px;color:var(--tx2)}
+
+/* footer */
+footer{background:var(--night);color:#b9c4dd;padding:56px 0 36px;font-size:15px}
+footer .wrap{display:grid;gap:28px}
+@media(min-width:800px){footer .wrap{grid-template-columns:1.4fr 1fr 1fr}}
+footer .brand{color:#fff}
+footer h4{color:#fff;margin-bottom:10px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+footer a{color:#b9c4dd;display:block;margin-bottom:6px}
+footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;font-size:13.5px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.tilt-l,.tilt-r{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icono-app-512.webp" alt="" width="34" height="34">Studydive</a>
+    <nav aria-label="Principal">
+      <a href="#crear">Crear</a><a href="#agentes">Agentes</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#conseguirla">Conseguirla</a><a href="#faq">Preguntas</a>
+    </nav>
+    <button class="themebtn" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌙</button>
+    <a class="btn pri" href="#conseguirla">Quiero mi copia</a>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- 1 HÉROE -->
+<section class="hero" id="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">La app para estudiar con mascotas</span>
+    <h1>Sumérgete<br><span>en lo que haces</span></h1>
+    <p class="lead">Guarda tus apuntes, deja que la IA te ayude y estudia sin distraerte.</p>
+    <div class="cta"><a class="btn pri" href="#conseguirla">Quiero mi copia</a><a class="btn" href="#como">Ver cómo funciona</a></div>
+    <div class="orbit" id="orbit">
+      <img class="m o5" src="img/mascota-coral.webp" alt="" loading="lazy" width="64" height="64">
+      <img class="m o1" src="img/mascota-lima.webp" alt="" width="84" height="84">
+      <img class="m o2" src="img/mascota-violeta.webp" alt="" width="76" height="76">
+      <img class="m o3" src="img/mascota-mandarina.webp" alt="" width="92" height="92">
+      <img class="m o4" src="img/mascota-jade.webp" alt="" width="80" height="80">
+      <img class="m o6" src="img/mascota-solar.webp" alt="" width="66" height="66">
+      <img class="m jarvis" src="img/mascota-jarvis.webp" alt="Jarvis, el globo azul con birrete que coordina tu estudio" width="200" height="200">
+    </div>
+    <div class="devices">
+      <div class="laptop tilt-r"><img src="img/escritorio-01-inicio.webp" alt="Pantalla de inicio de Studydive en el portátil, con tus asignaturas y tu semana" width="1200" height="769"></div>
+      <div class="phone tilt-l"><img data-m="01-inicio" src="img/movil-01-inicio.webp" alt="Pantalla de inicio de Studydive en el móvil" width="390" height="844"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CÓMO -->
+<section id="como" style="padding-top:110px">
+  <div class="wrap center">
+    <span class="eyebrow">En 10 segundos</span>
+    <h2>Tres pasos y a estudiar</h2>
+    <p class="lead">Sin líos. Tus apuntes, tu IA, tu ritmo.</p>
+    <div class="grid steps">
+      <div class="card step rv"><img class="m" src="img/mascota-cian.webp" alt="" loading="lazy"><span class="num">1</span><h3>Sube tus apuntes</h3><p>PDF, notas o transcripciones. Cada asignatura es un planeta con su mascota.</p></div>
+      <div class="card step rv"><img class="m" src="img/mascota-jarvis.webp" alt="" loading="lazy" style="animation-delay:-1s"><span class="num">2</span><h3>Crea con IA</h3><p>Resúmenes, esquemas, tests, flashcards y ejercicios a partir de lo tuyo.</p></div>
+      <div class="card step rv"><img class="m" src="img/mascota-mandarina.webp" alt="" loading="lazy" style="animation-delay:-2s"><span class="num">3</span><h3>Estudia y sube de nivel</h3><p>Temporizador, juegos de concentración, rachas y 52 logros.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CREAR -->
+<section id="crear">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Crear con IA</span><h2>Todo lo que puedes crear</h2><p class="lead">Parte siempre de tus propios apuntes. La IA de tu cuenta de Claude hace el trabajo pesado.</p></div>
+    <div class="grid tools" id="tools"></div>
+    <div class="showcase rv"><div class="laptop tilt-r"><img src="img/escritorio-04-crear-con-ia.webp" loading="lazy" alt="Ventana «Crear con IA» de una asignatura, con las opciones de resumen, esquema, flashcards y test" width="1200" height="769"></div></div>
+    <p class="cap">Dentro de cada asignatura: biblioteca de apuntes, carpetas, plan de estudio, exámenes, notas y asistencia.</p>
+  </div>
+</section>
+
+<!-- 4 EJERCICIOS -->
+<section class="exer" id="ejercicios">
+  <div class="wrap split">
+    <div class="rv">
+      <img class="mascot" src="img/logo-negro.webp" alt="Mascota negra con birrete que representa los ejercicios con IA" loading="lazy" width="230" height="230">
+      <span class="eyebrow">Ejercicios en PDF</span>
+      <h2>«Hazme 10 ejercicios tipo examen»</h2>
+      <p class="lead">Un chat donde lo pides y listo: ejercicios con soluciones, en PDF, para guardar en tu biblioteca o en una carpeta.</p>
+      <ul class="list"><li>Pídele el tipo y el número que quieras.</li><li>Cada ejercicio viene con su solución.</li><li>Los guardas junto a tus apuntes de la asignatura.</li></ul>
+    </div>
+    <div class="rv"><div class="laptop tilt-l"><img src="img/escritorio-05-ejercicios.webp" loading="lazy" alt="Chat de ejercicios con IA generando un PDF de ejercicios con soluciones" width="1200" height="769"></div></div>
+  </div>
+</section>
+
+<!-- 5 AGENTES -->
+<section id="agentes">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Los agentes</span><h2>Un equipo que estudia contigo</h2><p class="lead">Jarvis coordina y reparte el trabajo. Tú pides, ellos se organizan.</p></div>
+    <div class="grid agents">
+      <article class="card agent rv"><img src="img/mascota-jarvis.webp" alt="Jarvis, globo azul con birrete" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--blue-s);color:var(--blue)">Coordinador</span><h3>Jarvis</h3><p>Entiende lo que necesitas y se lo pasa al agente adecuado.</p></article>
+      <article class="card agent rv"><img src="img/agente-tutor.webp" alt="Tutor, planeta azul con libro abierto" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--blue-s);color:var(--blue)">Explica</span><h3>Tutor</h3><p>Te explica tus apuntes con calma, las veces que haga falta.</p></article>
+      <article class="card agent rv"><img src="img/agente-planificador.webp" alt="Planificador, planeta verde con calendario" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--green-s);color:var(--green)">Organiza</span><h3>Planificador</h3><p>Reparte tu estudio en la semana sin pisar tus clases.</p></article>
+      <article class="card agent rv"><img src="img/agente-examinador.webp" alt="Examinador, planeta azul marino y rojo con un examen" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--orange-s);color:var(--orange)">Pone a prueba</span><h3>Examinador</h3><p>Te hace preguntas para que sepas dónde estás de verdad.</p></article>
+    </div>
+    <p class="cap">También puedes crear tus propios agentes, habilidades y herramientas.</p>
+    <div class="showcase rv"><div class="laptop tilt-r"><img src="img/escritorio-11-agentes.webp" loading="lazy" alt="Pantalla de agentes con Jarvis, Tutor, Planificador y Examinador" width="1200" height="769"></div></div>
+  </div>
+</section>
+
+<!-- 6 SEMANA -->
+<section id="semana" style="background:linear-gradient(180deg,var(--bg),var(--blue-s))">
+  <div class="wrap split rev">
+    <div class="rv">
+      <span class="eyebrow">Calendario y organización</span>
+      <h2>Tu semana, organizada</h2>
+      <p class="lead">Clases, exámenes y entregas en un solo sitio. Y un planificador con IA que te hace hueco para estudiar.</p>
+      <ul class="list"><li>Calendario por mes, semana y día.</li><li>Planificador diario y semanal con IA.</li><li>Horario de clases y recordatorios de tus bloques de estudio.</li></ul>
+    </div>
+    <div class="rv" style="display:flex;justify-content:center;align-items:flex-end"><div class="laptop tilt-l" style="max-width:640px"><img src="img/escritorio-06-calendario.webp" loading="lazy" alt="Calendario mensual con clases, exámenes y entregas" width="1200" height="769"></div><div class="phone tilt-r" style="margin-left:-60px;margin-bottom:-30px;width:130px"><img data-m="06-calendario" src="img/movil-06-calendario.webp" loading="lazy" alt="Calendario en el móvil" width="390" height="844"></div></div>
+  </div>
+</section>
+
+<!-- 7 ESTADÍSTICAS -->
+<section class="dark forest" id="estadisticas">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">Estudio y estadísticas</span>
+      <h2 style="color:#fff">Mira cuánto has avanzado</h2>
+      <p class="lead">Por día, semana, mes y año, con el reparto por asignatura. Y un filtro para ver cómo estudias con y sin juegos.</p>
+      <div class="pills" role="group" aria-label="Filtro de ejemplo por juego" id="filter">
+        <button class="pill" aria-pressed="true" data-f="0">General</button><button class="pill" aria-pressed="false" data-f="1">Sin juego</button><button class="pill" aria-pressed="false" data-f="2">Con juegos</button><button class="pill" aria-pressed="false" data-f="3">Bosque</button><button class="pill" aria-pressed="false" data-f="4">Avión</button>
+      </div>
+      <p id="fdesc" aria-live="polite" style="font-weight:600;color:#fff;margin-top:-6px">Todo tu tiempo de estudio, junto.</p>
+    </div>
+    <div class="rv">
+      <div style="display:flex;justify-content:center;align-items:flex-end"><div class="laptop tilt-l" style="max-width:600px"><img src="img/escritorio-08-estadisticas.webp" loading="lazy" alt="Pantalla de estadísticas con filtro por juego y reparto por asignatura" width="1200" height="769"></div><div class="phone tilt-r" style="margin-left:-50px;margin-bottom:-30px;width:120px"><img data-m="08-estadisticas" src="img/movil-08-estadisticas.webp" loading="lazy" alt="Estadísticas en el móvil" width="390" height="844"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 JUEGOS -->
+<section class="dark nightsky" id="juegos">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="center"><span class="eyebrow">Concentración</span><h2 style="color:#fff">Dos juegos para no soltar el móvil</h2><p class="lead">O mejor dicho: para estudiar sin salir de la app. Si te vas, lo pierdes.</p></div>
+    <div class="grid games">
+      <article class="glass game rv"><span class="tagy">Juego 1</span><h3>Bosque</h3><p>Estudia y crece una planta. Si te rindes, se marchita.</p><ul><li>Tu parcela isométrica se llena de árboles.</li><li>Cada sesión cuenta.</li></ul>
+        <svg class="iso" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,60 94,74 50,92 6,74" fill="#7a4e2c"/><polygon points="50,44 94,58 50,76 6,58" fill="#3f9a5a"/><polygon points="50,44 94,58 94,64 50,82 6,64 6,58" fill="#2d7a45" opacity=".55"/><circle cx="40" cy="48" r="9" fill="#58c27a"/><rect x="38.5" y="52" width="3" height="8" fill="#5b3a1f"/><circle cx="62" cy="56" r="7" fill="#7ad695"/><rect x="60.8" y="59" width="2.4" height="6" fill="#5b3a1f"/></svg></article>
+      <article class="glass game rv"><span class="tagy">Juego 2</span><h3>Avión</h3><p>Tu sesión es un vuelo entre aeropuertos reales. Llegas cuando acaba el tiempo.</p><ul><li>Más de 60 aeropuertos en el mundo.</li><li>Libreta de vuelos con km, países y horas.</li></ul>
+        <img class="m" src="img/insignia-avion-azul.webp" alt="" loading="lazy" width="130" height="130"></article>
+    </div>
+    <div class="showcase rv" style="gap:0;align-items:flex-end"><div class="laptop tilt-r" style="max-width:640px"><img src="img/escritorio-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos con 8 vuelos, 14.000 km y 9 horas, y la lista de trayectos entre ciudades" width="1200" height="769"></div><div class="phone tilt-l" style="margin-left:-50px;margin-bottom:-20px;width:140px"><img data-m="12-vuelos" src="img/movil-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos en el móvil" width="390" height="844"></div></div>
+    <p class="cap" style="color:#aab6d0">Con música para concentrarte: piano, ambiente y ruidos suaves.</p>
+  </div>
+</section>
+
+<!-- 9 LOGROS -->
+<section class="dark forest" id="logros">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="eyebrow">Logros</span><h2 style="color:#fff">52 logros que se ganan estudiando</h2>
+        <p class="lead">Constancia, tiempo, hábitos, Bosque y Avión. Cada uno con su insignia. Algunos están bloqueados y solo se abren al estudiar X horas o al conseguir X logros.</p>
+        <div class="counters"><div class="counter"><b data-n="52">0</b><small>logros</small></div><div class="counter"><b data-n="10" id="cnt-b">0</b><small>insignias en esta página</small></div><div class="counter"><b data-n="2">0</b><small>juegos</small></div></div>
+      </div>
+      <div class="rv" style="display:flex;justify-content:center"><div class="phone tilt-l" style="width:210px"><img data-m="09-logros" src="img/movil-09-logros.webp" loading="lazy" alt="Pantalla de logros con insignias conseguidas con borde dorado" width="390" height="844"></div></div>
+    </div>
+    <div class="badges" id="badges"></div>
+  </div>
+</section>
+
+<!-- 10 MUNDO -->
+<section class="dark world" id="mundo">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Mundo de mascotas</span><h2 style="color:#fff">Cada asignatura, su planeta</h2><p class="lead">14 mascotas con su cara, su color y su objeto. Pasa el ratón (o toca) y mira qué hacen.</p></div>
+    <div class="pets" id="pets"></div>
+    <div class="worldshot rv"><div class="laptop tilt-r" style="max-width:720px"><img src="img/escritorio-02-mundo.webp" loading="lazy" alt="Mundo de Studydive: cielo estrellado con Jarvis en el centro y las asignaturas como planetas" width="1200" height="769"></div></div>
+  </div>
+</section>
+
+<!-- 11 PRIVACIDAD -->
+<section id="privacidad">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Privacidad</span><h2>Tus apuntes son tuyos</h2><p class="lead">Cada persona publica su propia copia en su cuenta de Claude. Nadie ve los datos de otra.</p></div>
+    <div class="grid priv">
+      <div class="card rv"><h3><span class="ico" style="background:var(--blue-s);color:var(--blue)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>Datos privados</h3><p>Tu copia es solo tuya. Tus apuntes no pasan por nosotros.</p></div>
+      <div class="card rv"><h3><span class="ico" style="background:var(--purple-s);color:var(--purple)"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>La IA es tu cuenta de Claude</h3><p>Studydive no da acceso a Claude ni vende IA. Usas la tuya.</p></div>
+      <div class="card rv"><h3><span class="ico" style="background:var(--green-s);color:var(--green)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 01-14 5.3L4 16"/><path d="M4 20v-4h4"/></svg></span>Copia de seguridad</h3><p>Guárdala antes de actualizar y no pierdes nada.</p></div>
+      <div class="card rv"><h3><span class="ico" style="background:var(--orange-s);color:var(--orange)"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 010-9 6 6 0 0111.5 1.5A3.8 3.8 0 0118 18z"/></svg></span>Drive, opcional</h3><p>Viene apagado. Si lo activas, guarda tus PDF fuera de la app.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CONSEGUIRLA -->
+<section class="get" id="conseguirla">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Cómo conseguirla</span><h2>Tu copia en 2 minutos</h2></div>
+    <div class="notice" style="margin-top:24px"><span aria-hidden="true" style="font-size:24px">⚠️</span><p><b>Necesitas una cuenta de Claude.</b> Studydive funciona como artefacto dentro de tu cuenta y la IA usa tu propio plan.</p></div>
+    <div class="grid gsteps">
+      <div class="card gs rv"><h3>Abre claude.ai</h3><p>Inicia una conversación nueva con tu cuenta.</p></div>
+      <div class="card gs rv"><h3>Adjunta el archivo</h3><p>Sube <code>Studydive.html</code> a la conversación.</p></div>
+      <div class="card gs rv"><h3>Pide publicarlo</h3><p>Escribe: «Publica este archivo HTML como artefacto, tal cual, sin cambiarlo.»</p></div>
+      <div class="card gs rv"><h3>Abre tu enlace</h3><p>Esa es tu app, solo tuya. Al abrirla te pide tu nombre y empiezas.</p></div>
+    </div>
+    <div class="center"><a class="btn pri" href="[enlace-descarga]" id="dl" style="min-height:58px;font-size:18px;padding:0 36px">Descargar Studydive.html <span class="ph">[enlace]</span></a><p class="cap" style="margin-top:14px">¿Ya la tienes? Actualiza sin perder datos: haz copia de seguridad y vuelve a adjuntar el archivo nuevo.</p></div>
+  </div>
+</section>
+
+<!-- 13 PRECIOS -->
+<section id="precios">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Precios</span><h2>Gratis + extras</h2><p class="lead">La app es gratis. Si quieres, hay extras opcionales. <span class="ph">[ejemplo, sustituir]</span></p></div>
+    <div class="grid prices">
+      <div class="card price rv"><h3>Studydive</h3><div class="big">Gratis</div><ul><li>La app completa</li><li>Juegos y 52 logros</li><li>Calendario y estadísticas</li></ul><a class="btn" href="#conseguirla">Conseguir mi copia</a></div>
+      <div class="card price hl rv"><span class="tag" style="background:var(--blue-s);color:var(--blue);align-self:flex-start">Extra</span><h3>Guía</h3><div class="big"><span class="ph">[precio]</span></div><ul><li>Cómo sacarle partido paso a paso</li><li>Plantillas de estudio</li></ul><a class="btn pri" href="[enlace]">Quiero la guía <span class="ph">[enlace]</span></a></div>
+      <div class="card price rv"><span class="tag" style="background:var(--green-s);color:var(--green);align-self:flex-start">Extra</span><h3>Packs de asignaturas</h3><div class="big"><span class="ph">[precio]</span></div><ul><li>Asignaturas ya preparadas</li><li>Con su mascota</li></ul><a class="btn" href="[enlace]">Ver packs <span class="ph">[enlace]</span></a></div>
+      <div class="card price rv"><span class="tag" style="background:var(--orange-s);color:var(--orange);align-self:flex-start">Extra</span><h3>Ayuda para publicar</h3><div class="big"><span class="ph">[precio]</span></div><ul><li>Te acompañamos en el proceso</li></ul><a class="btn" href="[enlace]">Pedir ayuda <span class="ph">[enlace]</span></a></div>
+    </div>
+    <p class="cap">El uso de la IA depende de tu plan de Claude, que no está incluido.</p>
+  </div>
+</section>
+
+<!-- 14 FAQ -->
+<section id="faq" style="background:linear-gradient(180deg,var(--bg),var(--blue-s))">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que suelen preguntar</h2></div>
+    <div class="faq">
+      <details><summary>¿Necesito pagar la IA?</summary><p>Studydive no incluye IA. Usa tu propia cuenta de Claude, así que depende del plan que tengas allí. Necesitas una cuenta para publicar la app.</p></details>
+      <details><summary>¿Se ven mis apuntes?</summary><p>No. Cada persona publica su propia copia en su cuenta. Tus apuntes son privados y solo tuyos.</p></details>
+      <details><summary>¿Funciona en móvil?</summary><p>Sí. Se adapta a móvil, tableta y ordenador, con modo claro y oscuro.</p></details>
+      <details><summary>¿Qué pasa si borro la app?</summary><p>Haz antes una copia de seguridad (Ajustes › Copia de seguridad). Con ella puedes recuperar tus datos en una copia nueva.</p></details>
+      <details><summary>¿Cómo actualizo?</summary><p>Haz la copia de seguridad, descarga el archivo nuevo, adjúntalo en claude.ai y pide: «Actualiza mi artefacto (pega tu enlace) con este archivo, tal cual.» Después comprueba la versión en Ajustes › Acerca de.</p></details>
+      <details><summary>¿Puedo usar Drive?</summary><p>Sí, es opcional. Conecta Google Drive desde Ajustes › Conectores en claude.ai y guarda tus PDF fuera de la app. Viene apagado y puedes desactivarlo cuando quieras.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#top"><img src="img/icono-app-512.webp" alt="" width="34" height="34">Studydive</a><p style="margin-top:10px">Sumérgete en lo que haces.</p></div>
+    <div><h4>Contacto</h4><a href="mailto:[correo]">[correo]</a></div>
+    <div><h4>Legal</h4><a href="[enlace-privacidad]">Privacidad [enlace]</a><a href="[enlace-licencia]">Licencia [enlace]</a></div>
+    <p class="legal">Studydive no es un producto de Anthropic ni está afiliado a ella. Claude es una marca de Anthropic.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// herramientas
+const I={
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ tree:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12H6v5M12 12h6v5"/>',
+ cards:'<rect x="4" y="7" width="13" height="12" rx="2"/><path d="M8 7V5h12v12h-3"/>',
+ test:'<path d="M5 12.5l4 4 10-10"/>',
+ pdf:'<path d="M7 3h7l4 4v14H7z"/><path d="M10 14h1.5a1.5 1.5 0 000-3H10v5"/>',
+ star:'<path d="M12 3l2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ board:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4"/>',
+ wave:'<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>',
+ merge:'<path d="M5 5h6v6H5zM13 13h6v6h-6z"/><path d="M11 8h3a2 2 0 012 2v3"/>',
+ split:'<path d="M12 3v6M12 9l-6 6v5M12 9l6 6v5"/>',
+ ask:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.5-1.5 1-1.5 2M12 15h.01"/>'};
+const T=[
+['o','c-o','doc','Resumen','Lo esencial de tus apuntes, claro y corto.'],
+['p','c-p','tree','Esquema','Ideas ordenadas para verlo todo de un vistazo.'],
+['g','c-g','cards','Flashcards','Tarjetas para memorizar sin esfuerzo.'],
+['b','c-b','test','Test','Ponte a prueba con preguntas de tu temario.'],
+['o','c-o','pdf','Ejercicios en PDF','Tipo examen, con soluciones, listos para guardar.'],
+['p','c-p','star','Súper-apuntes','Apuntes con gráficas y figuras.'],
+['g','c-g','mic','Podcast','Escucha tus apuntes donde quieras.'],
+['b','c-b','board','Pizarra','Explica y dibuja las ideas importantes.'],
+['o','c-o','wave','Desde transcripción','Convierte una clase grabada en apuntes.'],
+['p','c-p','merge','Unificar apuntes','Junta varios documentos en uno.'],
+['g','c-g','split','Segmentar por temas','Divide un PDF largo en temas.'],
+['b','c-b','ask','Pregunta a tus PDF','La IA los lee directamente, sin transcribirlos.']];
+$('#tools').innerHTML=T.map(t=>`<article class="card tool ${t[0]} rv"><div class="ic ${t[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[t[2]]}</svg></div><h3>${t[3]}</h3><p>${t[4]}</p></article>`).join('');
+// insignias
+const B=[['llama','Rachas'],['cerebro-fuego','Racha larga'],['calendario','Constancia'],['cerebro-piedra','Mente de acero'],['brote','Primer paso'],['hojas-birrete','Bosque'],['hojas-libro','Bosque'],['arbol-vida','Meta de logros'],['avion-azul','Vuelo'],['avion-blanco','Vuelo']];
+$('#badges').innerHTML=B.map(b=>`<div class="badge rv"><img src="img/insignia-${b[0]}.webp" loading="lazy" width="88" height="88" alt="Insignia ${b[1]}"><span>${b[1]}</span></div>`).join('');
+// mascotas
+const P=['cian','lima','coral','violeta','marino','rosa','azul','menta','jade','ciruela','lavanda','mandarina','solar','oliva'];
+$('#pets').innerHTML=P.map(p=>`<button class="pet rv" aria-label="Mascota ${p}"><img src="img/mascota-${p}.webp" loading="lazy" width="110" height="110" alt=""><b>${p}</b><small>Asignatura</small></button>`).join('');
+$$('.pet').forEach(b=>b.addEventListener('click',()=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}));
+// tema
+const root=document.documentElement,btn=$('#theme');
+let th=null;try{th=localStorage.getItem('sd-theme')}catch(e){}
+if(!th)th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+function apply(t){root.dataset.theme=t;btn.textContent=t==='dark'?'☀️':'🌙';
+ $$('img[data-m]').forEach(i=>i.src='img/'+(t==='dark'?'oscuro-movil-':'movil-')+i.dataset.m+'.webp');
+ document.querySelector('meta[name=theme-color]').content=t==='dark'?'#0c111c':'#f5f8fd'}
+apply(th);
+btn.addEventListener('click',()=>{th=th==='dark'?'light':'dark';apply(th);try{localStorage.setItem('sd-theme',th)}catch(e){}});
+// reveal + contadores
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){const n=+el.dataset.n;if(reduce){el.textContent=n;return}let s=null;(function f(t){s=s||t;const p=Math.min((t-s)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}),{threshold:.5});
+$$('[data-n]').forEach(e=>io2.observe(e));
+$('#cnt-b').dataset.n=B.length;
+// parallax héroe
+const orb=$('#orbit');
+if(!reduce)addEventListener('scroll',()=>{const y=Math.min(scrollY,600);orb.style.transform=`translateY(${y*.08}px)`},{passive:true});
+// filtro estadísticas (demostración): resalta la selección
+const FD=['Todo tu tiempo de estudio, junto.','Solo las sesiones sin juego.','Solo las sesiones con juegos.','Solo lo que estudiaste con Bosque.','Solo lo que estudiaste con Avión.'];
+$$('#filter .pill').forEach(p=>p.addEventListener('click',()=>{$$('#filter .pill').forEach(q=>q.setAttribute('aria-pressed',q===p));$('#fdesc').textContent=FD[+p.dataset.f]}));
+})();
+</script>
+</body>
+</html>
