@@ -325,6 +325,29 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
 .perks span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600}
 .float-cta{position:fixed;left:50%;bottom:16px;translate:-50% 90px;z-index:60;transition:translate .4s;box-shadow:0 12px 30px rgba(39,96,224,.5)}
 .float-cta.on{translate:-50% 0}
+
+/* exámenes */
+.exam{background:linear-gradient(180deg,var(--blue-s),var(--bg) 70%)}
+.tl{display:grid;gap:14px;margin:50px 0 10px;counter-reset:t}
+@media(min-width:900px){.tl{grid-template-columns:repeat(5,1fr)}.tl .t:not(:last-child)::after{content:"";position:absolute;top:34px;left:calc(50% + 34px);width:calc(100% - 40px);border-top:2px dashed var(--blue);opacity:.35}}
+.t{position:relative;text-align:center;padding:18px 14px;counter-increment:t}
+.t .n{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--grad);box-shadow:0 8px 18px rgba(39,96,224,.35)}
+.t:nth-child(2) .n{background:linear-gradient(135deg,#9479f5,#7a5af0)}.t:nth-child(3) .n{background:linear-gradient(135deg,#2cb583,#1d9a68)}.t:nth-child(4) .n{background:linear-gradient(135deg,#f6a53c,#ee8a14)}.t:nth-child(5) .n{background:linear-gradient(135deg,#e05a5a,#d14343)}
+.t h3{font-size:1.02rem}.t p{font-size:14px;color:var(--tx2);margin-top:4px}
+.feat{display:grid;gap:16px;margin-top:30px;grid-template-columns:1fr}
+@media(min-width:600px){.feat{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.feat{grid-template-columns:repeat(3,1fr)}}
+.feat .card h3{display:flex;gap:10px;align-items:center;font-size:1.08rem}
+.feat .card p{color:var(--tx2);font-size:15px;margin-top:8px}
+.feat .em{font-size:22px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.dark .feat .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none}
+.dark .feat .card h3{color:#fff}.dark .feat .card p{color:#c3cde3}
+.incl{margin:36px auto 0;max-width:860px;border-radius:26px;padding:26px;background:linear-gradient(135deg,rgba(255,217,106,.18),rgba(255,255,255,.06));border:1.5px solid rgba(255,217,106,.55);display:grid;gap:18px}
+@media(min-width:760px){.incl{grid-template-columns:auto 1fr;align-items:center;padding:30px 36px}}
+.incl .big{font-size:2.2rem;font-weight:800;color:var(--yellow);line-height:1.05;letter-spacing:-.02em}
+.incl ul{list-style:none;padding:0;display:grid;gap:8px;color:#e9eefb}
+.incl li::before{content:"✓ ";color:var(--yellow);font-weight:800}
+.incl small{color:#aab6d0;display:block;margin-top:8px}
 </style>
 </head>
 <body>
@@ -334,7 +357,7 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icono-app-512.webp" alt="" width="34" height="34">Studydive</a>
     <nav aria-label="Principal">
-      <a href="#crear">Crear</a><a href="#agentes">Agentes</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#lista">Lista de espera</a><a href="#conseguirla">Conseguirla</a><a href="#faq">Preguntas</a>
+      <a href="#crear">Crear</a><a href="#examenes">Exámenes</a><a href="#agentes">Agentes</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#lista">Lista de espera</a><a href="#conseguirla">Conseguirla</a><a href="#faq">Preguntas</a>
     </nav>
     <button class="themebtn" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌙</button>
     <a class="btn pri" href="#lista">Quiero mi copia</a>
@@ -351,7 +374,7 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
     <h1><span class="l" style="background:none;color:var(--tx);-webkit-text-fill-color:var(--tx)">Sumérgete</span><span class="l">en lo que haces</span></h1>
     <p class="lead">Guarda tus apuntes, deja que la IA te ayude y estudia sin distraerte.</p>
     <div class="cta"><a class="btn pri" href="#lista">Quiero mi copia</a><a class="btn" href="#como">Ver cómo funciona</a></div>
-    <div class="chips"><span class="chip">🔒 Tus datos son tuyos</span><span class="chip">🏆 52 logros</span><span class="chip">🌲 Bosque y ✈️ Avión</span><span class="chip">🌙 Modo claro y oscuro</span></div>
+    <div class="chips"><span class="chip">🔒 Tus datos son tuyos</span><span class="chip">🏆 52 logros</span><span class="chip">🌲 Juegos incluidos</span><span class="chip">📅 Exámenes organizados</span><span class="chip">🌙 Modo claro y oscuro</span></div>
     <div class="orbit" id="orbit">
       <div class="glow" aria-hidden="true"></div>
       <div class="rings" aria-hidden="true"><svg width="420" height="190" viewBox="0 0 420 190"><ellipse cx="210" cy="95" rx="208" ry="93"/></svg><svg width="620" height="300" viewBox="0 0 620 300"><ellipse cx="310" cy="150" rx="308" ry="148"/></svg></div>
@@ -443,6 +466,37 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
   </div>
 </section>
 
+<!-- EXÁMENES -->
+<section class="exam" id="examenes">
+  <div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="eyebrow">Tus exámenes</span>
+        <h2>Llega a tus exámenes <em>sin agobios</em></h2>
+        <p class="lead">Cada asignatura te dice cuándo es su próximo examen y cuánto te queda. La app reparte el estudio por ti y tú solo tienes que seguir el plan.</p>
+        <ul class="list"><li>Exámenes, entregas y clases en el mismo calendario.</li><li>Plan de estudio dentro de cada asignatura.</li><li>El planificador con IA coloca tus bloques sin pisar tus clases.</li><li>Recordatorios de cada bloque de estudio.</li></ul>
+      </div>
+      <div class="rv" style="position:relative"><div class="laptop tilt-l"><img src="img/escritorio-03-asignatura.webp" loading="lazy" alt="Pantalla de una asignatura con la cuenta atrás al próximo examen, sus apuntes y el botón Crear con IA" width="1200" height="769"></div><img src="img/agente-planificador.webp" alt="" loading="lazy" width="130" height="130" style="position:absolute;right:-8px;bottom:-30px;width:clamp(80px,16vw,130px);filter:drop-shadow(0 10px 14px rgba(25,45,95,.3));animation:float 5s ease-in-out infinite"></div>
+    </div>
+    <h3 class="center" style="margin-top:70px;font-size:1.6rem">Así se organiza una semana de examen</h3>
+    <div class="tl">
+      <div class="card t rv"><div class="n">1</div><h3>Apunta la fecha</h3><p>Añade el examen al calendario de la asignatura.</p></div>
+      <div class="card t rv"><div class="n">2</div><h3>Deja que se organice</h3><p>El Planificador reparte tu estudio en la semana, sin pisar tus clases.</p></div>
+      <div class="card t rv"><div class="n">3</div><h3>Estudia con tiempo</h3><p>Temporizador, juegos de concentración y recordatorios.</p></div>
+      <div class="card t rv"><div class="n">4</div><h3>Ponte a prueba</h3><p>Tests y ejercicios tipo examen con soluciones. El Examinador te pregunta.</p></div>
+      <div class="card t rv"><div class="n">5</div><h3>Mira tu nota</h3><p>Tu media y la nota que necesitas sacar en lo que queda.</p></div>
+    </div>
+    <div class="feat">
+      <div class="card rv"><h3><span class="em" style="background:var(--blue-s)">📅</span>Todo en su sitio</h3><p>Calendario mensual, semanal y diario con clases, exámenes y entregas.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:var(--green-s)">🗓️</span>Plan por asignatura</h3><p>Añade bloques de estudio dentro de cada asignatura y mira el próximo examen de un vistazo.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:var(--purple-s)">✨</span>Planificador con IA</h3><p>Diario y semanal. Le dices qué tienes y reparte el tiempo sin chocar con tu horario de clases.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:var(--orange-s)">🎯</span>Notas y asistencia</h3><p>Media, nota que necesitas sacar, faltas permitidas y tutorías.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:var(--blue-s)">📝</span>Practica como en el examen</h3><p>Ejercicios en PDF con soluciones, tests y flashcards a partir de tus apuntes.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:var(--green-s)">🔔</span>Recordatorios</h3><p>Te avisa de tus bloques de estudio para que no se te pase ninguno.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 ESTADÍSTICAS -->
 <section class="dark forest" id="estadisticas">
   <div class="wrap split">
@@ -459,6 +513,16 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
       <div style="display:flex;justify-content:center;align-items:flex-end"><div class="laptop tilt-l" style="max-width:600px"><img src="img/escritorio-08-estadisticas.webp" loading="lazy" alt="Pantalla de estadísticas con filtro por juego y reparto por asignatura" width="1200" height="769"></div><div class="phone tilt-r" style="margin-left:-50px;margin-bottom:-30px;width:120px"><img data-m="08-estadisticas" src="img/movil-08-estadisticas.webp" loading="lazy" alt="Estadísticas en el móvil" width="390" height="844"></div></div>
     </div>
   </div>
+  <div class="wrap" style="margin-top:50px">
+    <div class="feat">
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,217,106,.18)">🔥</span>Racha</h3><p>Cuenta tus días seguidos estudiando y te dice tu mejor racha.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,255,255,.14)">🎯</span>Meta semanal</h3><p>Elige cuántas horas quieres estudiar a la semana y mira cuánto llevas.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,255,255,.14)">📊</span>Día, semana, mes y año</h3><p>Compara con la semana pasada y mira el tiempo por día.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,255,255,.14)">🪐</span>Reparto por asignatura</h3><p>Descubre en cuáles estás invirtiendo más tiempo y en cuáles menos.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,255,255,.14)">🎮</span>Filtro por juego</h3><p>General, Sin juego, Con juegos, Bosque o Avión: mira cómo estudias en cada caso.</p></div>
+      <div class="card rv"><h3><span class="em" style="background:rgba(255,255,255,.14)">✍️</span>Estudio manual</h3><p>¿Estudiaste sin la app? Añade la sesión a mano y cuenta igual.</p></div>
+    </div>
+  </div>
 </section>
 
 <!-- 8 JUEGOS -->
@@ -472,6 +536,7 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
       <article class="glass game rv"><span class="tagy">Juego 2</span><h3>Avión</h3><p>Tu sesión es un vuelo entre aeropuertos reales. Llegas cuando acaba el tiempo.</p><ul><li>Más de 60 aeropuertos en el mundo.</li><li>Libreta de vuelos con km, países y horas.</li></ul>
         <img class="m" src="img/insignia-avion-azul.webp" alt="" loading="lazy" width="130" height="130"></article>
     </div>
+    <div class="incl rv"><div class="big">Incluidos.<br>Sin pagar aparte.</div><div><ul><li>Bosque y Avión vienen en la app, sin suscripción por los juegos.</li><li>Más de 60 aeropuertos y tu libreta de vuelos.</li><li>Tu parcela isométrica y 52 logros ligados a ellos.</li></ul><small>Muchas apps de concentración con juegos son de pago. Aquí no pagas por jugar. La app es gratis, con extras opcionales (la IA usa tu cuenta de Claude).</small></div></div>
     <div class="showcase rv" style="gap:0;align-items:flex-end"><div class="laptop tilt-r" style="max-width:640px"><img src="img/escritorio-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos con 8 vuelos, 14.000 km y 9 horas, y la lista de trayectos entre ciudades" width="1200" height="769"></div><div class="phone tilt-l" style="margin-left:-50px;margin-bottom:-20px;width:140px"><img data-m="12-vuelos" src="img/movil-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos en el móvil" width="390" height="844"></div></div>
     <p class="cap" style="color:#aab6d0">Con música para concentrarte: piano, ambiente y ruidos suaves.</p>
   </div>
@@ -574,6 +639,8 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
       <details><summary>¿Funciona en móvil?</summary><p>Sí. Se adapta a móvil, tableta y ordenador, con modo claro y oscuro.</p></details>
       <details><summary>¿Qué pasa si borro la app?</summary><p>Haz antes una copia de seguridad (Ajustes › Copia de seguridad). Con ella puedes recuperar tus datos en una copia nueva.</p></details>
       <details><summary>¿Cómo actualizo?</summary><p>Haz la copia de seguridad, descarga el archivo nuevo, adjúntalo en claude.ai y pide: «Actualiza mi artefacto (pega tu enlace) con este archivo, tal cual.» Después comprueba la versión en Ajustes › Acerca de.</p></details>
+      <details><summary>¿Los juegos son de pago?</summary><p>No. Bosque y Avión van incluidos en la app, sin pagar aparte. Lo único que necesitas es una cuenta de Claude para las funciones con IA.</p></details>
+      <details><summary>¿Cómo me ayuda con mis exámenes?</summary><p>Guarda la fecha de cada examen, el planificador con IA reparte tu estudio sin pisar tus clases y puedes practicar con tests y ejercicios tipo examen hechos con tus apuntes. También calcula la nota que necesitas sacar.</p></details>
       <details><summary>¿Puedo usar Drive?</summary><p>Sí, es opcional. Conecta Google Drive desde Ajustes › Conectores en claude.ai y guarda tus PDF fuera de la app. Viene apagado y puedes desactivarlo cuando quieras.</p></details>
     </div>
   </div>
