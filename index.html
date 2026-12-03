@@ -369,6 +369,26 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
 .free{display:grid;gap:28px;padding:34px 26px;background:linear-gradient(135deg,var(--green-s),var(--surf) 55%)}
 @media(min-width:860px){.free{grid-template-columns:1.1fr 1fr;align-items:center;padding:52px}}
 .free .list{margin:0}
+
+.shots{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:30px}
+@media(min-width:900px){.shots{grid-template-columns:repeat(4,1fr)}}
+.shot{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .35s}
+.shot:hover{transform:translateY(-6px)}
+.shot img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.shot figcaption{padding:12px 14px 16px;font-size:14px;color:#c3cde3}
+.shot figcaption b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.shot figcaption i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#2a2000;font-weight:800;font-size:12px;margin-right:8px}
+.plants{display:grid;gap:36px;align-items:center;margin-top:80px}
+@media(min-width:860px){.plants{grid-template-columns:.8fr 1.2fr;gap:60px}}
+.plants .pic{max-width:340px;margin:0 auto;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(-2deg);transition:transform .4s}
+.plants .pic:hover{transform:none}
+.plants .pic img{width:100%}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips2 span{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-weight:700;font-size:14px;color:#fff}
+.sound{display:grid;gap:36px;align-items:center;margin-top:80px}
+@media(min-width:860px){.sound{grid-template-columns:1.1fr .9fr;gap:60px}}
+.sound .pic{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.16)}
+.sound .pic img{width:100%}
 </style>
 </head>
 <body>
@@ -545,6 +565,15 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
       <div class="card rv"><h3><span class="em o"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></span>Estudio manual</h3><p>¿Estudiaste sin la app? Añade la sesión a mano y cuenta igual.</p></div>
     </div>
   </div>
+  <div class="wrap sound">
+    <div class="rv">
+      <span class="eyebrow">Música para concentrarte</span>
+      <h2 style="color:#fff">Un sonido de fondo <em>a tu medida</em></h2>
+      <p class="lead">Elige el ambiente que te ayuda a concentrarte y ajusta el volumen. Todo se genera dentro de la app.</p>
+      <div class="chips2"><span>Piano suave</span><span>Ambiente sereno</span><span>Ruido marrón</span><span>Ruido rosa</span><span>Ruido blanco</span></div>
+    </div>
+    <div class="pic rv"><img src="img/sonido-fondo.webp" loading="lazy" alt="Selector de sonido de fondo con piano suave, ambiente sereno y ruidos marrón, rosa y blanco, y control de volumen" width="900" height="747"></div>
+  </div>
 </section>
 
 <!-- 8 JUEGOS -->
@@ -557,6 +586,23 @@ h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee
         <svg class="iso" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,60 94,74 50,92 6,74" fill="#7a4e2c"/><polygon points="50,44 94,58 50,76 6,58" fill="#3f9a5a"/><polygon points="50,44 94,58 94,64 50,82 6,64 6,58" fill="#2d7a45" opacity=".55"/><circle cx="40" cy="48" r="9" fill="#58c27a"/><rect x="38.5" y="52" width="3" height="8" fill="#5b3a1f"/><circle cx="62" cy="56" r="7" fill="#7ad695"/><rect x="60.8" y="59" width="2.4" height="6" fill="#5b3a1f"/></svg></article>
       <article class="glass game rv"><span class="tagy">Juego 2</span><h3>Avión</h3><p>Tu sesión es un vuelo entre aeropuertos reales. Llegas cuando acaba el tiempo.</p><ul><li>Más de 60 aeropuertos en el mundo.</li><li>Libreta de vuelos con km, países y horas.</li></ul>
         <img class="m" src="img/insignia-avion-azul.webp" alt="" loading="lazy" width="130" height="130"></article>
+    </div>
+    <div class="plants">
+      <div class="pic rv"><img src="img/bosque-plantas.webp" loading="lazy" alt="Ventana «¿Qué quieres cultivar?» con el Espíritu del Bosque, la Planta de fuego, el Baobab y el Árbol de Navidad" width="700" height="982"></div>
+      <div class="rv">
+        <span class="eyebrow">Bosque</span>
+        <h2 style="color:#fff">Elige qué <em>cultivar</em></h2>
+        <p class="lead">Tu planta crece mientras mantienes el foco. Si te rindes, se marchita. Cada sesión termina con algo vivo en tu parcela.</p>
+        <div class="chips2"><span>Espíritu del Bosque</span><span>Planta de fuego</span><span>Baobab</span><span>Árbol de Navidad</span></div>
+        <p style="margin-top:14px;font-size:15px">Pronto habrá más plantas.</p>
+      </div>
+    </div>
+    <div class="center" style="margin-top:90px"><span class="eyebrow">Avión</span><h2 style="color:#fff">Así es <em>un vuelo de estudio</em></h2><p class="lead">Eliges cuánto quieres estudiar y la app te busca una ruta entre aeropuertos reales.</p></div>
+    <div class="shots">
+      <figure class="shot rv"><img src="img/avion-1-ajustes.webp" loading="lazy" alt="Ventana «Viaje en avión» para elegir duración del vuelo, origen y destino" width="520" height="650"><figcaption><b><i>1</i>Elige</b>Duración del vuelo (15, 25, 45, 60 o 90 min) y ruta, o déjala al azar.</figcaption></figure>
+      <figure class="shot rv"><img src="img/avion-2-buscando.webp" loading="lazy" alt="Radar con un avión buscando tu ruta" width="520" height="650"><figcaption><b><i>2</i>Busca ruta</b>La app encuentra tu vuelo entre aeropuertos reales.</figcaption></figure>
+      <figure class="shot rv"><img src="img/avion-3-embarque.webp" loading="lazy" alt="Tarjeta de embarque de Oporto a Asturias con vuelo, puerta y asiento" width="520" height="650"><figcaption><b><i>3</i>Embarca</b>Tu tarjeta de embarque con vuelo, puerta y asiento.</figcaption></figure>
+      <figure class="shot rv"><img src="img/avion-4-vuelo.webp" loading="lazy" alt="Vuelo en curso sobre un mapa nocturno con temporizador, km recorridos y hora de llegada" width="520" height="650"><figcaption><b><i>4</i>Vuela y estudia</b>Mapa nocturno, tiempo restante y km. Aterrizas cuando acaba.</figcaption></figure>
     </div>
     <div class="incl rv"><div class="big">Gratis.<br>Todo incluido.</div><div><ul><li>Bosque y Avión vienen en la app, sin suscripción ni pagos dentro del juego.</li><li>Más de 60 aeropuertos y tu libreta de vuelos.</li><li>Tu parcela isométrica y 52 logros ligados a ellos.</li></ul><small>Aquí no pagas por jugar: los dos juegos están dentro de la app, que es gratis. Para las funciones con IA usas tu cuenta de Claude.</small></div></div>
     <div class="showcase rv" style="gap:0;align-items:flex-end"><div class="laptop tilt-r" style="max-width:640px"><img src="img/escritorio-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos con 8 vuelos, 14.000 km y 9 horas, y la lista de trayectos entre ciudades" width="1200" height="769"></div><div class="phone tilt-l" style="margin-left:-50px;margin-bottom:-20px;width:140px"><img data-m="12-vuelos" src="img/movil-12-vuelos.webp" loading="lazy" alt="Libreta de vuelos en el móvil" width="390" height="844"></div></div>
