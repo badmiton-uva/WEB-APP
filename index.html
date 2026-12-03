@@ -241,31 +241,120 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}.tilt-l,.tilt-r{transform:none}
 }
+
+/* ===== v2: estilo elaborado ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 500px at 8% 10%,rgba(79,124,240,.10),transparent),radial-gradient(600px 500px at 95% 40%,rgba(122,90,240,.08),transparent),radial-gradient(600px 500px at 20% 95%,rgba(29,154,104,.07),transparent)}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#4f7cf0,#7a5af0,#ee8a14);z-index:80;border-radius:0 4px 4px 0}
+.card{isolation:isolate;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%);pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+h2{font-size:clamp(2.1rem,6vw,3.5rem)}
+h2 em{font-style:normal;background:linear-gradient(90deg,#4f7cf0,#7a5af0 60%,#ee8a14);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark h2 em{background:linear-gradient(90deg,#ffd96a,#ffb458);-webkit-background-clip:text;background-clip:text}
+.eyebrow{padding:6px 14px;border-radius:999px;background:var(--blue-s)}
+.dark .eyebrow{background:rgba(255,217,106,.12)}
+/* héroe */
+.hero{min-height:0}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:420px;height:420px;background:#7aa2ff;left:-80px;top:-60px}
+.aurora i:nth-child(2){width:360px;height:360px;background:#b39bff;right:-60px;top:120px;animation-delay:-4s}
+.aurora i:nth-child(3){width:300px;height:300px;background:#ffcf8a;left:35%;top:380px;opacity:.35;animation-delay:-8s}
+:root[data-theme="dark"] .aurora i{opacity:.28}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.hero h1{font-size:clamp(2.8rem,10vw,5.8rem)}
+.hero h1 .l{display:block;opacity:0;transform:translateY(30px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .l:nth-child(2){animation-delay:.15s}
+@keyframes up{to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line);font-size:13.5px;font-weight:700;box-shadow:var(--shadow)}
+.rings{position:absolute;inset:0;pointer-events:none}
+.rings svg{position:absolute;left:50%;top:50%;overflow:visible;translate:-50% -50%;fill:none;stroke:var(--blue);opacity:.25;stroke-width:1.2;stroke-dasharray:3 8;animation:spin 60s linear infinite}
+.rings svg:nth-child(2){animation-duration:90s;animation-direction:reverse;opacity:.18;stroke:var(--purple)}
+@keyframes spin{to{rotate:360deg}}
+.orbit .m{transition:translate .2s}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;left:50%;top:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(79,124,240,.35),transparent 65%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.15;opacity:.7}}
+/* marquee */
+.marq{overflow:hidden;padding:18px 0 38px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .tr{display:flex;gap:34px;width:max-content;animation:marq 40s linear infinite}
+.marq img{width:82px;filter:drop-shadow(0 8px 10px rgba(25,45,95,.2));transition:transform .3s}
+.marq img:hover{transform:scale(1.25) rotate(-6deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* números */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 0 10px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{text-align:center;padding:22px 12px}
+.stat b{display:block;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#4f7cf0,#7a5af0);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat b::after{content:attr(data-suf)}
+.stat span{font-size:14px;color:var(--tx2);font-weight:600}
+/* bento */
+.tools{grid-auto-flow:dense}
+@media(min-width:560px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.tools{grid-template-columns:repeat(4,1fr)}}
+.tool.big{grid-column:span 2;display:grid;align-content:end;min-height:230px;overflow:hidden}
+.tool.big h3{font-size:1.5rem}
+.tool.big .deco{position:absolute;right:-6px;top:-6px;width:clamp(100px,22vw,170px);filter:drop-shadow(0 10px 12px rgba(25,45,95,.25));animation:float 6s ease-in-out infinite;z-index:1}
+.tool.big .ic{width:56px;height:56px}
+/* secciones oscuras apiladas */
+.dark{border-radius:44px;margin:-26px 0;z-index:1;padding:110px 0}
+.dark + .dark{z-index:2}
+.dark + .dark + .dark{z-index:3}
+@media(min-width:800px){.dark{border-radius:64px}}
+#semana,#faq{position:relative}
+/* lista de espera */
+.wl{padding:90px 0}
+.wlcard{position:relative;border-radius:36px;padding:44px 24px;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(600px 300px at 20% 0,#6f95ff,transparent),radial-gradient(500px 300px at 90% 100%,#8d6cff,transparent),linear-gradient(135deg,#2a58d6,#3a2fb0);box-shadow:0 30px 80px rgba(39,60,200,.35)}
+@media(min-width:800px){.wlcard{padding:64px 56px}}
+.wlcard h2{color:#fff}.wlcard h2 em{background:linear-gradient(90deg,#ffd96a,#ffb458);-webkit-background-clip:text;background-clip:text}
+.wlcard .lead{color:#dbe5ff;margin-inline:auto}
+.wlcard .pm{position:absolute;width:110px;opacity:.95;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:float 5s ease-in-out infinite;display:none}
+@media(min-width:900px){.wlcard .pm{display:block}.pm.a{left:36px;bottom:30px}.pm.b{right:40px;top:30px;animation-delay:-2s}.pm.c{right:90px;bottom:20px;width:80px;animation-delay:-3s}.pm.d{left:70px;top:26px;width:80px;animation-delay:-1s}}
+.wlform{display:flex;flex-direction:column;gap:12px;max-width:520px;margin:28px auto 0;position:relative;z-index:2}
+@media(min-width:600px){.wlform .row{display:flex;gap:10px}}
+.wlform input[type=email]{width:100%;min-height:54px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:600 16px inherit;font-family:inherit;color:#0f1a30;background:#fff;margin-bottom:10px}
+@media(min-width:600px){.wlform input[type=email]{margin:0}}
+.wlform input:focus-visible{outline:3px solid var(--yellow)}
+.wlform .btn{white-space:nowrap}
+.wlform label.ck{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;color:#dbe5ff}
+.wlform label.ck input{margin-top:3px;width:18px;height:18px;accent-color:var(--yellow);flex:none}
+.wlform a{color:var(--yellow)}
+.wlmsg{min-height:24px;font-weight:700;color:var(--yellow);position:relative;z-index:2;margin-top:14px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;position:relative;z-index:2}
+.perks span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.float-cta{position:fixed;left:50%;bottom:16px;translate:-50% 90px;z-index:60;transition:translate .4s;box-shadow:0 12px 30px rgba(39,96,224,.5)}
+.float-cta.on{translate:-50% 0}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" id="prog" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icono-app-512.webp" alt="" width="34" height="34">Studydive</a>
     <nav aria-label="Principal">
-      <a href="#crear">Crear</a><a href="#agentes">Agentes</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#conseguirla">Conseguirla</a><a href="#faq">Preguntas</a>
+      <a href="#crear">Crear</a><a href="#agentes">Agentes</a><a href="#juegos">Juegos</a><a href="#logros">Logros</a><a href="#lista">Lista de espera</a><a href="#conseguirla">Conseguirla</a><a href="#faq">Preguntas</a>
     </nav>
     <button class="themebtn" id="theme" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">🌙</button>
-    <a class="btn pri" href="#conseguirla">Quiero mi copia</a>
+    <a class="btn pri" href="#lista">Quiero mi copia</a>
   </div>
 </header>
 
 <main id="contenido">
 <!-- 1 HÉROE -->
 <section class="hero" id="top">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <span class="eyebrow">La app para estudiar con mascotas</span>
-    <h1>Sumérgete<br><span>en lo que haces</span></h1>
+    <h1><span class="l" style="background:none;color:var(--tx);-webkit-text-fill-color:var(--tx)">Sumérgete</span><span class="l">en lo que haces</span></h1>
     <p class="lead">Guarda tus apuntes, deja que la IA te ayude y estudia sin distraerte.</p>
-    <div class="cta"><a class="btn pri" href="#conseguirla">Quiero mi copia</a><a class="btn" href="#como">Ver cómo funciona</a></div>
+    <div class="cta"><a class="btn pri" href="#lista">Quiero mi copia</a><a class="btn" href="#como">Ver cómo funciona</a></div>
+    <div class="chips"><span class="chip">🔒 Tus datos son tuyos</span><span class="chip">🏆 52 logros</span><span class="chip">🌲 Bosque y ✈️ Avión</span><span class="chip">🌙 Modo claro y oscuro</span></div>
     <div class="orbit" id="orbit">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="rings" aria-hidden="true"><svg width="420" height="190" viewBox="0 0 420 190"><ellipse cx="210" cy="95" rx="208" ry="93"/></svg><svg width="620" height="300" viewBox="0 0 620 300"><ellipse cx="310" cy="150" rx="308" ry="148"/></svg></div>
       <img class="m o5" src="img/mascota-coral.webp" alt="" loading="lazy" width="64" height="64">
       <img class="m o1" src="img/mascota-lima.webp" alt="" width="84" height="84">
       <img class="m o2" src="img/mascota-violeta.webp" alt="" width="76" height="76">
@@ -281,11 +370,18 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   </div>
 </section>
 
+<div class="marq" aria-hidden="true" style="margin-top:80px"><div class="tr"><img src="img/mascota-cian.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-lima.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-coral.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-violeta.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-marino.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-rosa.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-azul.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-menta.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-jade.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-ciruela.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-lavanda.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-mandarina.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-solar.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-oliva.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-cian.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-lima.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-coral.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-violeta.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-marino.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-rosa.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-azul.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-menta.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-jade.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-ciruela.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-lavanda.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-mandarina.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-solar.webp" alt="" loading="lazy" width="82" height="82"><img src="img/mascota-oliva.webp" alt="" loading="lazy" width="82" height="82"></div></div>
+<div class="wrap"><div class="stats">
+ <div class="card stat rv"><b data-n="52">0</b><span>logros con insignia</span></div>
+ <div class="card stat rv"><b data-n="14">0</b><span>mascotas de asignatura</span></div>
+ <div class="card stat rv"><b data-n="2">0</b><span>juegos de concentración</span></div>
+ <div class="card stat rv"><b data-n="60" data-suf="+">0</b><span>aeropuertos reales</span></div>
+</div></div>
 <!-- 2 CÓMO -->
 <section id="como" style="padding-top:110px">
   <div class="wrap center">
     <span class="eyebrow">En 10 segundos</span>
-    <h2>Tres pasos y a estudiar</h2>
+    <h2>Tres pasos y <em>a estudiar</em></h2>
     <p class="lead">Sin líos. Tus apuntes, tu IA, tu ritmo.</p>
     <div class="grid steps">
       <div class="card step rv"><img class="m" src="img/mascota-cian.webp" alt="" loading="lazy"><span class="num">1</span><h3>Sube tus apuntes</h3><p>PDF, notas o transcripciones. Cada asignatura es un planeta con su mascota.</p></div>
@@ -298,7 +394,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <!-- 3 CREAR -->
 <section id="crear">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Crear con IA</span><h2>Todo lo que puedes crear</h2><p class="lead">Parte siempre de tus propios apuntes. La IA de tu cuenta de Claude hace el trabajo pesado.</p></div>
+    <div class="center"><span class="eyebrow">Crear con IA</span><h2>Todo lo que <em>puedes crear</em></h2><p class="lead">Parte siempre de tus propios apuntes. La IA de tu cuenta de Claude hace el trabajo pesado.</p></div>
     <div class="grid tools" id="tools"></div>
     <div class="showcase rv"><div class="laptop tilt-r"><img src="img/escritorio-04-crear-con-ia.webp" loading="lazy" alt="Ventana «Crear con IA» de una asignatura, con las opciones de resumen, esquema, flashcards y test" width="1200" height="769"></div></div>
     <p class="cap">Dentro de cada asignatura: biblioteca de apuntes, carpetas, plan de estudio, exámenes, notas y asistencia.</p>
@@ -322,7 +418,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <!-- 5 AGENTES -->
 <section id="agentes">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Los agentes</span><h2>Un equipo que estudia contigo</h2><p class="lead">Jarvis coordina y reparte el trabajo. Tú pides, ellos se organizan.</p></div>
+    <div class="center"><span class="eyebrow">Los agentes</span><h2>Un equipo que <em>estudia contigo</em></h2><p class="lead">Jarvis coordina y reparte el trabajo. Tú pides, ellos se organizan.</p></div>
     <div class="grid agents">
       <article class="card agent rv"><img src="img/mascota-jarvis.webp" alt="Jarvis, globo azul con birrete" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--blue-s);color:var(--blue)">Coordinador</span><h3>Jarvis</h3><p>Entiende lo que necesitas y se lo pasa al agente adecuado.</p></article>
       <article class="card agent rv"><img src="img/agente-tutor.webp" alt="Tutor, planeta azul con libro abierto" loading="lazy" width="150" height="150"><span class="tag" style="background:var(--blue-s);color:var(--blue)">Explica</span><h3>Tutor</h3><p>Te explica tus apuntes con calma, las veces que haga falta.</p></article>
@@ -339,7 +435,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   <div class="wrap split rev">
     <div class="rv">
       <span class="eyebrow">Calendario y organización</span>
-      <h2>Tu semana, organizada</h2>
+      <h2>Tu semana, <em>organizada</em></h2>
       <p class="lead">Clases, exámenes y entregas en un solo sitio. Y un planificador con IA que te hace hueco para estudiar.</p>
       <ul class="list"><li>Calendario por mes, semana y día.</li><li>Planificador diario y semanal con IA.</li><li>Horario de clases y recordatorios de tus bloques de estudio.</li></ul>
     </div>
@@ -352,7 +448,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   <div class="wrap split">
     <div class="rv">
       <span class="eyebrow">Estudio y estadísticas</span>
-      <h2 style="color:#fff">Mira cuánto has avanzado</h2>
+      <h2 style="color:#fff">Mira cuánto <em>has avanzado</em></h2>
       <p class="lead">Por día, semana, mes y año, con el reparto por asignatura. Y un filtro para ver cómo estudias con y sin juegos.</p>
       <div class="pills" role="group" aria-label="Filtro de ejemplo por juego" id="filter">
         <button class="pill" aria-pressed="true" data-f="0">General</button><button class="pill" aria-pressed="false" data-f="1">Sin juego</button><button class="pill" aria-pressed="false" data-f="2">Con juegos</button><button class="pill" aria-pressed="false" data-f="3">Bosque</button><button class="pill" aria-pressed="false" data-f="4">Avión</button>
@@ -369,7 +465,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <section class="dark nightsky" id="juegos">
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
-    <div class="center"><span class="eyebrow">Concentración</span><h2 style="color:#fff">Dos juegos para no soltar el móvil</h2><p class="lead">O mejor dicho: para estudiar sin salir de la app. Si te vas, lo pierdes.</p></div>
+    <div class="center"><span class="eyebrow">Concentración</span><h2 style="color:#fff">Dos juegos para <em>no soltar el móvil</em></h2><p class="lead">O mejor dicho: para estudiar sin salir de la app. Si te vas, lo pierdes.</p></div>
     <div class="grid games">
       <article class="glass game rv"><span class="tagy">Juego 1</span><h3>Bosque</h3><p>Estudia y crece una planta. Si te rindes, se marchita.</p><ul><li>Tu parcela isométrica se llena de árboles.</li><li>Cada sesión cuenta.</li></ul>
         <svg class="iso" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,60 94,74 50,92 6,74" fill="#7a4e2c"/><polygon points="50,44 94,58 50,76 6,58" fill="#3f9a5a"/><polygon points="50,44 94,58 94,64 50,82 6,64 6,58" fill="#2d7a45" opacity=".55"/><circle cx="40" cy="48" r="9" fill="#58c27a"/><rect x="38.5" y="52" width="3" height="8" fill="#5b3a1f"/><circle cx="62" cy="56" r="7" fill="#7ad695"/><rect x="60.8" y="59" width="2.4" height="6" fill="#5b3a1f"/></svg></article>
@@ -386,7 +482,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   <div class="wrap">
     <div class="split">
       <div class="rv">
-        <span class="eyebrow">Logros</span><h2 style="color:#fff">52 logros que se ganan estudiando</h2>
+        <span class="eyebrow">Logros</span><h2 style="color:#fff">52 logros que se <em>ganan estudiando</em></h2>
         <p class="lead">Constancia, tiempo, hábitos, Bosque y Avión. Cada uno con su insignia. Algunos están bloqueados y solo se abren al estudiar X horas o al conseguir X logros.</p>
         <div class="counters"><div class="counter"><b data-n="52">0</b><small>logros</small></div><div class="counter"><b data-n="10" id="cnt-b">0</b><small>insignias en esta página</small></div><div class="counter"><b data-n="2">0</b><small>juegos</small></div></div>
       </div>
@@ -399,7 +495,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <!-- 10 MUNDO -->
 <section class="dark world" id="mundo">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Mundo de mascotas</span><h2 style="color:#fff">Cada asignatura, su planeta</h2><p class="lead">14 mascotas con su cara, su color y su objeto. Pasa el ratón (o toca) y mira qué hacen.</p></div>
+    <div class="center"><span class="eyebrow">Mundo de mascotas</span><h2 style="color:#fff">Cada asignatura, <em>su planeta</em></h2><p class="lead">14 mascotas con su cara, su color y su objeto. Pasa el ratón (o toca) y mira qué hacen.</p></div>
     <div class="pets" id="pets"></div>
     <div class="worldshot rv"><div class="laptop tilt-r" style="max-width:720px"><img src="img/escritorio-02-mundo.webp" loading="lazy" alt="Mundo de Studydive: cielo estrellado con Jarvis en el centro y las asignaturas como planetas" width="1200" height="769"></div></div>
   </div>
@@ -408,7 +504,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <!-- 11 PRIVACIDAD -->
 <section id="privacidad">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Privacidad</span><h2>Tus apuntes son tuyos</h2><p class="lead">Cada persona publica su propia copia en su cuenta de Claude. Nadie ve los datos de otra.</p></div>
+    <div class="center"><span class="eyebrow">Privacidad</span><h2>Tus apuntes son <em>tuyos</em></h2><p class="lead">Cada persona publica su propia copia en su cuenta de Claude. Nadie ve los datos de otra.</p></div>
     <div class="grid priv">
       <div class="card rv"><h3><span class="ico" style="background:var(--blue-s);color:var(--blue)"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>Datos privados</h3><p>Tu copia es solo tuya. Tus apuntes no pasan por nosotros.</p></div>
       <div class="card rv"><h3><span class="ico" style="background:var(--purple-s);color:var(--purple)"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>La IA es tu cuenta de Claude</h3><p>Studydive no da acceso a Claude ni vende IA. Usas la tuya.</p></div>
@@ -418,10 +514,31 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   </div>
 </section>
 
+<!-- LISTA -->
+<section class="wl" id="lista">
+  <div class="wrap">
+    <div class="wlcard rv">
+      <img class="pm a" src="img/mascota-jarvis.webp" alt="" loading="lazy" width="110" height="110">
+      <img class="pm b" src="img/mascota-mandarina.webp" alt="" loading="lazy" width="110" height="110">
+      <img class="pm c" src="img/mascota-violeta.webp" alt="" loading="lazy" width="80" height="80">
+      <img class="pm d" src="img/mascota-lima.webp" alt="" loading="lazy" width="80" height="80">
+      <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#ffd96a;position:relative">Lista de espera</span>
+      <h2>Sé de los primeros en <em>sumergirte</em></h2>
+      <p class="lead">Apúntate y te avisamos en cuanto puedas conseguir tu copia. Un correo cuando haya novedades, sin spam.</p>
+      <form class="wlform" id="wl" action="[enlace-formulario]" method="post" novalidate>
+        <div class="row"><label for="wl-mail" class="sr" style="position:absolute;left:-9999px">Tu correo</label><input id="wl-mail" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com"><button class="btn yel" type="submit">Apuntarme</button></div>
+        <label class="ck"><input type="checkbox" name="consent" required><span>Acepto recibir correos de Studydive y la <a href="[enlace-privacidad]">política de privacidad</a>. Puedo darme de baja cuando quiera.</span></label>
+      </form>
+      <p class="wlmsg" id="wlmsg" role="status" aria-live="polite"></p>
+      <div class="perks"><span>📬 Aviso de lanzamiento</span><span>🧠 Trucos de estudio</span><span>🔒 Sin compartir tu correo</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- 12 CONSEGUIRLA -->
 <section class="get" id="conseguirla">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Cómo conseguirla</span><h2>Tu copia en 2 minutos</h2></div>
+    <div class="center"><span class="eyebrow">Cómo conseguirla</span><h2>Tu copia en <em>2 minutos</em></h2></div>
     <div class="notice" style="margin-top:24px"><span aria-hidden="true" style="font-size:24px">⚠️</span><p><b>Necesitas una cuenta de Claude.</b> Studydive funciona como artefacto dentro de tu cuenta y la IA usa tu propio plan.</p></div>
     <div class="grid gsteps">
       <div class="card gs rv"><h3>Abre claude.ai</h3><p>Inicia una conversación nueva con tu cuenta.</p></div>
@@ -436,7 +553,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
 <!-- 13 PRECIOS -->
 <section id="precios">
   <div class="wrap">
-    <div class="center"><span class="eyebrow">Precios</span><h2>Gratis + extras</h2><p class="lead">La app es gratis. Si quieres, hay extras opcionales. <span class="ph">[ejemplo, sustituir]</span></p></div>
+    <div class="center"><span class="eyebrow">Precios</span><h2>Gratis <em>+ extras</em></h2><p class="lead">La app es gratis. Si quieres, hay extras opcionales. <span class="ph">[ejemplo, sustituir]</span></p></div>
     <div class="grid prices">
       <div class="card price rv"><h3>Studydive</h3><div class="big">Gratis</div><ul><li>La app completa</li><li>Juegos y 52 logros</li><li>Calendario y estadísticas</li></ul><a class="btn" href="#conseguirla">Conseguir mi copia</a></div>
       <div class="card price hl rv"><span class="tag" style="background:var(--blue-s);color:var(--blue);align-self:flex-start">Extra</span><h3>Guía</h3><div class="big"><span class="ph">[precio]</span></div><ul><li>Cómo sacarle partido paso a paso</li><li>Plantillas de estudio</li></ul><a class="btn pri" href="[enlace]">Quiero la guía <span class="ph">[enlace]</span></a></div>
@@ -462,11 +579,12 @@ footer .legal{grid-column:1/-1;border-top:1px solid #243155;padding-top:22px;fon
   </div>
 </section>
 </main>
+<a class="btn pri float-cta" id="fcta" href="#lista">Apúntate a la lista</a>
 
 <footer>
   <div class="wrap">
     <div><a class="brand" href="#top"><img src="img/icono-app-512.webp" alt="" width="34" height="34">Studydive</a><p style="margin-top:10px">Sumérgete en lo que haces.</p></div>
-    <div><h4>Contacto</h4><a href="mailto:[correo]">[correo]</a></div>
+    <div><h4>Contacto</h4><a href="mailto:[correo]">[correo]</a><a href="#lista">Lista de espera</a></div>
     <div><h4>Legal</h4><a href="[enlace-privacidad]">Privacidad [enlace]</a><a href="[enlace-licencia]">Licencia [enlace]</a></div>
     <p class="legal">Studydive no es un producto de Anthropic ni está afiliado a ella. Claude es una marca de Anthropic.</p>
   </div>
@@ -502,7 +620,8 @@ const T=[
 ['p','c-p','merge','Unificar apuntes','Junta varios documentos en uno.'],
 ['g','c-g','split','Segmentar por temas','Divide un PDF largo en temas.'],
 ['b','c-b','ask','Pregunta a tus PDF','La IA los lee directamente, sin transcribirlos.']];
-$('#tools').innerHTML=T.map(t=>`<article class="card tool ${t[0]} rv"><div class="ic ${t[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[t[2]]}</svg></div><h3>${t[3]}</h3><p>${t[4]}</p></article>`).join('');
+const BIG={0:'mandarina',4:'logo-negro',6:'menta',11:'jarvis'};
+$('#tools').innerHTML=T.map((t,i)=>`<article class="card tool ${t[0]}${BIG[i]?' big':''} rv">${BIG[i]?`<img class="deco" src="img/${BIG[i]==='logo-negro'?'logo-negro':'mascota-'+BIG[i]}.webp" alt="" loading="lazy">`:''}<div class="ic ${t[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[t[2]]}</svg></div><h3>${t[3]}</h3><p>${t[4]}</p></article>`).join('');
 // insignias
 const B=[['llama','Rachas'],['cerebro-fuego','Racha larga'],['calendario','Constancia'],['cerebro-piedra','Mente de acero'],['brote','Primer paso'],['hojas-birrete','Bosque'],['hojas-libro','Bosque'],['arbol-vida','Meta de logros'],['avion-azul','Vuelo'],['avion-blanco','Vuelo']];
 $('#badges').innerHTML=B.map(b=>`<div class="badge rv"><img src="img/insignia-${b[0]}.webp" loading="lazy" width="88" height="88" alt="Insignia ${b[1]}"><span>${b[1]}</span></div>`).join('');
@@ -527,6 +646,22 @@ $$('.rv').forEach(e=>io.observe(e));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io2.unobserve(e.target)}}),{threshold:.5});
 $$('[data-n]').forEach(e=>io2.observe(e));
 $('#cnt-b').dataset.n=B.length;
+
+// progreso, cta flotante, spotlight, tilt, formulario
+const prog=$('#prog'),fc=$('#fcta'),lista=$('#lista');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+ const r=lista.getBoundingClientRect();fc.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')}});
+if(!reduce&&matchMedia('(hover:hover)').matches){
+ $$('.laptop,.phone').forEach(d=>{d.addEventListener('pointermove',e=>{const b=d.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;d.style.transform=`perspective(1000px) rotateY(${x*14}deg) rotateX(${-y*10}deg) scale(1.02)`});d.addEventListener('pointerleave',()=>d.style.transform='')});
+ const hero=$('.hero');hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$('#orbit .m').forEach((m,i)=>{const k=(i%3+1)*14;m.style.translate=`${x*k}px ${y*k}px`})})}
+const wl=$('#wl'),msg=$('#wlmsg');
+wl.addEventListener('submit',async e=>{e.preventDefault();const em=wl.email;
+ if(!em.value||!em.checkValidity()){msg.textContent='Escribe un correo válido.';em.focus();return}
+ if(!wl.consent.checked){msg.textContent='Marca la casilla para poder apuntarte.';return}
+ if(wl.action.includes('[')){msg.textContent='Formulario aún sin conectar: falta [enlace-formulario].';return}
+ msg.textContent='Enviando…';
+ try{await fetch(wl.action,{method:'POST',body:new FormData(wl),mode:'no-cors'});msg.textContent='¡Listo! Ya estás en la lista. Revisa tu correo.';wl.reset()}catch(err){msg.textContent='No se pudo enviar. Inténtalo de nuevo.'}});
 // parallax héroe
 const orb=$('#orbit');
 if(!reduce)addEventListener('scroll',()=>{const y=Math.min(scrollY,600);orb.style.transform=`translateY(${y*.08}px)`},{passive:true});
