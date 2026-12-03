@@ -11,6 +11,7 @@ Lo que nos diferencia (todo sale de `FUNCIONES.md`):
 - Ejercicios tipo examen en PDF con soluciones, a partir de tus apuntes.
 - Juegos de concentración (Bosque y Avión) y 52 logros.
 - Datos privados: cada persona tiene su copia.
+- **Gratis**: la app y sus juegos no se pagan (la IA usa la cuenta de Claude de cada persona).
 
 Lo que NO decir: «IA gratis», «Claude incluido», integraciones con Notion/Google Calendar/campus virtual, el nombre «Studydrive». Aclarar siempre que hace falta una cuenta de Claude. Comprobar el nombre «Studydive» como marca antes de invertir en publicidad.
 
